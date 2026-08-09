@@ -198,6 +198,9 @@ roll <- function(counts, sides, seed = NULL, drop.lowest.n = NULL) {
 - 'liquid': unknown manufacturer; liquid-core d20 with smoky blue transparent exterior and white/silver-blue glitter suspended interior with silver ink
     - unknown material - possibly resin with liquid core
 
+- 'hopefear' : unknown manufacturer; sharp-edge dice with mylar inclusions and translucent red / aquamarine coloration. Includes additional red/foil 'hope' and aquamarine/foil 'fear' d12 pair, and the d20 is oversized.
+  - resin
+
 # Rolling Surface  
 
 - Initial rolls (white, grey, black, most green rolls):  FanRoll velvet dice tray with leather backing ('rainbow watercolor'); 10" x 10" dimensions, moderate padding  
@@ -211,7 +214,7 @@ roll <- function(counts, sides, seed = NULL, drop.lowest.n = NULL) {
 # Power Analysis to Determine Sample Size to Vet Dice
 
 ```{r pwr-analysis}
-sets <- c("white", "grey", "black", "green", "teal1", "teal2", "mushroom", "aubergine", "ocean", "ice", "infernal", "blue", "jade", "expanse", "lt.rainbow", "opal", "rgb", "honey", "mini", "liquid")  
+sets <- c("white", "grey", "black", "green", "teal1", "teal2", "mushroom", "aubergine", "ocean", "ice", "infernal", "blue", "jade", "expanse", "lt.rainbow", "opal", "rgb", "honey", "mini", "liquid", "hopefear")  
 dice <- paste0("d", c(4, 6, 8, 10, "%", 12, 20))
 alpha <- 0.05 # P(reject null[fair die] | actually fair die)
 pwr <- 0.80 # P(don't reject null | alt [stated bias exists] is true)
@@ -327,11 +330,11 @@ set_fill_map <-
     "black" = "grey10", "green" = "green4",
     "teal1" = "darkcyan", "teal2" = "steelblue4",
     "mushroom" = "gold3", "aubergine" = "#614051",
-    "ocean" = "cyan2", "ice" = "powderblue", "infernal" = "red3", 
+    "ocean" = "cyan2", "ice" = "powderblue", "infernal" = "red2", 
     "blue" = "blue", "jade" = "seagreen", "expanse" = "#07054B", 
     "lt.rainbow" = "greenyellow", "opal" = "lightcyan2",
     "rgb" = "darkviolet", "honey" = "khaki2", "mini" = "coral",
-    "liquid" = "steelblue")
+    "liquid" = "steelblue", "hopefear" = "firebrick")
 ```
 
 
@@ -6926,8 +6929,6 @@ plot_result(mini_d20_df, set_fill_map["mini"])
 ```
 
 
-
-
 ### Liquid d20
 
 ```{r liquid-d20, echo = FALSE, eval = TRUE}
@@ -7066,6 +7067,194 @@ plot_result(liquid_d20_df, set_fill_map["liquid"])
 ```
 
 
+### Hope & Fear set
+
+```{r hopefear-d4, echo = FALSE, eval = TRUE}
+hopefear_d4_df <- # want: 197 rolls
+  data.frame(
+    set = sets[21],
+    die = dice[1],
+    result = c( # 25 per full row
+      #RESUME HERE
+    )
+  ) %>% 
+  mutate(obs = 1:nrow(.))
+
+plot_result(hopefear_d4_df, set_fill_map["hopefear"])
+```
+
+
+```{r hopefear-d6, echo = FALSE, eval = TRUE}
+hopefear_d6_df <- # want: 347 rolls
+  data.frame(
+    set = sets[21],
+    die = dice[2],
+    result = c( # 25 per full row
+      #RESUME HERE
+    )
+  ) %>% 
+  mutate(obs = 1:nrow(.))
+
+plot_result(hopefear_d6_df, set_fill_map["hopefear"])
+```
+
+
+```{r hopefear-d8, echo = FALSE, eval = TRUE}
+# rows of 25 single-digit results to enter
+#dice_setup[dice_setup$set == sets[21] & dice_setup$die == dice[3], "sample_size"] / 25
+
+hopefear_d8_df <- # want: 517 rolls
+  data.frame(
+    set = sets[21],
+    die = dice[3],
+    result = c( # 25 per full row
+      #RESUME HERE
+    )
+  ) %>% 
+  mutate(obs = 1:nrow(.))
+
+plot_result(hopefear_d8_df, set_fill_map["hopefear"])
+```
+
+
+```{r hopefear-d10, echo = FALSE, eval = TRUE}
+# rows of 19 single-digit results to enter
+#dice_setup[dice_setup$set == sets[21] & dice_setup$die == dice[4], "sample_size"] / 19
+
+# note: I believe by convention the '0' on the d10 is read as '10'
+#       unless it's rolled in conjunction with the d%, in which case it's
+#       'truly' 0 - except for '0' and '00', which becomes '100'
+hopefear_d10_df <- # want: 705 rolls
+  data.frame(
+    set = sets[21],
+    die = dice[4],
+    result = c( # 19 per full row
+      #RESUME HERE
+    )
+  ) %>% 
+  mutate(obs = 1:nrow(.))
+
+plot_result(hopefear_d10_df, set_fill_map["hopefear"])
+```
+
+
+```{r hopefear-dpct, echo = FALSE, eval = TRUE}
+# rows of 25 single-digit results to enter
+#dice_setup[dice_setup$set == sets[21] & dice_setup$die == dice[5], "sample_size"] / 25
+
+# note: for convenience, rolls are recorded at 10% of roll value (e.g. 10 -> 1),
+#       then multiplied by 10 at the end to get the original value
+# note: '00' is read as '0' unless the simultaneous d10 is '0'; that makes '100'
+`white_d%_df` <- # want: 705 rolls
+  data.frame(
+    set = sets[21],
+    die = dice[5],
+    result = c( # 25 per full row
+      #RESUME HERE
+    )
+  ) %>% 
+  mutate(result = result * 10,
+         obs = 1:nrow(.))
+
+plot_result(`hopefear_d%_df`, set_fill_map["hopefear"])
+```
+
+
+```{r hopefear-d12, echo = FALSE, eval = TRUE}
+# rows of 19 single-digit results to enter
+#dice_setup[dice_setup$set == sets[21] & dice_setup$die == dice[6], "sample_size"] / 19
+
+hopefear_d12_df <- # want: 908 rolls
+  data.frame(
+    set = sets[21],
+    die = dice[6],
+    result = c( # 19 per full row
+      #RESUME HERE 
+    )
+  ) %>% 
+  mutate(obs = 1:nrow(.))
+
+plot_result(hopefear_d12_df, set_fill_map["hopefear"])
+```
+
+
+```{r hopefear-d12hope, echo = FALSE, eval = TRUE}
+# rows of 19 single-digit results to enter
+#dice_setup[dice_setup$set == sets[21] & dice_setup$die == dice[6], "sample_size"] / 19
+
+hopefear_d12hope_df <- # want: 908 rolls
+  data.frame(
+    set = sets[21],
+    die = paste0(dice[6], "hope"),
+    result = c( # 19 per full row
+      #RESUME HERE 
+    )
+  ) %>% 
+  mutate(obs = 1:nrow(.))
+
+plot_result(hopefear_d12_df, set_fill_map["hopefear"])
+```
+
+
+```{r hopefear-d12fear, echo = FALSE, eval = TRUE}
+# rows of 19 single-digit results to enter
+#dice_setup[dice_setup$set == sets[21] & dice_setup$die == dice[6], "sample_size"] / 19
+
+hopefear_d12fear_df <- # want: 908 rolls
+  data.frame(
+    set = sets[21],
+    die = paste0(dice[6], "fear"),
+    result = c( # 19 per full row
+      #RESUME HERE 
+    )
+  ) %>% 
+  mutate(obs = 1:nrow(.))
+
+plot_result(hopefear_d12fear_df, set_fill_map["hopefear"])
+```
+
+
+```{r hopefear-d20, echo = FALSE, eval = TRUE}
+# rows of 19 single-digit results to enter
+#dice_setup[dice_setup$set == sets[21] & dice_setup$die == dice[7], "sample_size"] / 19
+
+hopefear_d20_df <- # want: 1851 rolls
+  data.frame(
+    set = sets[21],
+    die = dice[7],
+    result = c( # 19 per full row
+     13,  2, 11,  2,  8,  5, 11,  3, 19,  7,  9, 19, 17,  7, 14, 17, 16,  3, 18,
+     12,  9, 16, 19,  6,  4, 11,  7, 19, 16,  5,  1, 11, 10, 18,  7, 18, 14, 16,
+      1,  9,  9,  5,  9, 20, 16,  5, 16, 17, 11,  4, 10, 14, 15,  7,  7, 16,  8,
+      3, 16, 17,  7,  1, 15,  9, 19, 20,  1, 10, 10,  8, 10, 14,  5, 10,  3,  1,
+     14, 11,  1,  5,  7,  3,  4, 15,  8, 15, 10, 17, 20, 20,  2, 20,  9, 13,  2,
+     
+     20,  7, 20, 11, 15,  3,  7,  3, 17, 11,  3, 16,  4,  3,  3, 13, 17, 10,  3,
+     17, 20,  3, 12,  9,  8, 20, 13, 18, 11,  6,  1,  7,  5, 11, 12,  8, 18,  4,
+     17, 20, 19,  5,  7,  8,  6,  9, 17,  7, 15, 14,  9,  7, 16,  2, 19, 14,  2,
+     20,  7, 15, 20,  2, 13, 16, 11, 12,  1,  8, 17, 12, 20,  6, 13, 15,  2, 20,
+     
+     15,  5, 17, 16, 15, 20, 14,  2,  6,  2, 17, 18, 14,  7, 14,  5,  9,  1,  4,
+     15,  6,  3, 20, 13,  5, 15, 14, 13,  7,  9,  2,  1, 17, 18, 19, 10,  9,  9,
+      7,  5, 12, 18,  1,  4,  4,  1,  9,  9,  8, 11,  9, 20,  7, 19, 17,  5,  2, 
+     12,  7,  4, 16,  1,  3, 14, 10, 11,  6, 14,  4, 10, 16,  1, 14, 10,  2,  4, 
+      1,  8, 17, 19, 11, 15, 17, 10, 15, 19,  8, 10,  5,  2, 10, 14, 19, 19,  4, 
+     
+      7, 11, 15,  9,  7, 19, 14, 11,  5,  1, 19,  8, 19, 11, 11, 12, 16, 19, 11,
+      2, 17, 19, 16, 15, 17,  4,  9,  1,  1, 14,  4,  5,  1, 13,  4,  5, 14, 11,
+     10, 16, 19, 19, 12,  3, 15, 14,  2, 15, 11, 14, 11, 19, 10, 17,  3,  7,  8,
+      5,  4,  3, 15,  3,  9, 18,  5, 10, 10, 13, 10,  1,  6,  4,  8, 15, 19, 20,
+     15, 16, 16,  3, 18,  8, 14,  1,  6, 15,  2, 19, 12,  4, 20, 16,  5, 19, 14,
+     
+     18, 11,  7,  5, 10,  2,  2, 19, 17, 20#RESUME HERE
+     
+    )
+  ) %>% 
+  mutate(obs = 1:nrow(.))
+
+plot_result(hopefear_d20_df, set_fill_map["hopefear"])
+```
+
 # Aggregated Analyses
 
 ```{r simulation-dp, echo = FALSE, eval = TRUE}
@@ -7105,7 +7294,7 @@ dice_roll_data <-
                `honey_d%_df`, honey_d12_df, honey_d20_df,
                mini_d4_df, mini_d6_df, mini_d8_df, mini_d10_df,
                `mini_d%_df`, mini_d12_df, mini_d20_df,
-               liquid_d20_df
+               liquid_d20_df #hopefear_d4_df, hopefear_d6_df, hopefear_d8_df, hopefear_d10_df, `hopefear_d%_df`, hopefear_d12_df, hopefear_d12hope_df, hopefear_d12fear_df, hopefear_d20_df
                ))
 
 write.csv(x = dice_roll_data, row.names = FALSE,
@@ -7459,7 +7648,7 @@ set_color_map <-
     "jade" = NA_character_, "expanse" = NA_character_,
     "lt.rainbow" = "navy", "opal" = "gold",
     "rgb" = NA_character_, "honey" = NA_character_, "mini" = NA_character_,
-    "liquid" = NA_character_)
+    "liquid" = NA_character_, "hopefear" = "aquamarine")
 
 comparison_plots <- 
   lapply(1:nrow(comparison_plots_df), function(i) {
@@ -7617,7 +7806,7 @@ set_d20_ranks <-
   arrange(desc(X50.)) |> 
   pull(set)
 
-# "rgb" = "rgb", "honey" = "hny", "mini" = "mni", "liquid" = "lqd"
+# "rgb" = "rgb", "honey" = "hny", "mini" = "mni", "liquid" = "lqd", "hopefear" = "hf"
 set_d20_ranks_abbrevmap <- 
   c("infernal" = "inf",
     "aubergine" = "aub",
@@ -7714,7 +7903,7 @@ set_lntyp_map <-
     "infernal" = "dashed", "blue" = "solid",
     "jade" = "solid", "expanse" = "solid",
     "lt.rainbow" = "solid", "opal" = "twodash",
-    "mini" = "solid", "liquid" = "solid")
+    "mini" = "solid", "liquid" = "solid", "hopefear" = "dashed")
    
 d20_bayesian_pcts_plot_top5 <- 
   d20_bayesian_pcts_df |> 
